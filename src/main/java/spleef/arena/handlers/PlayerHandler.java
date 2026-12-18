@@ -238,10 +238,19 @@ public class PlayerHandler {
 			Utils.cachePlayerGroupData(player);
 		}
 
+		// Allow player to teleport to arena world
+		spleef.eventhandler.RestrictionHandler.allowWorldTeleport(player.getName());
 		player.teleport(getSpawnPoint(player.getName()));
 
+		// Hide arena player from everyone outside, show to arena players
 		for (Player aplayer : Bukkit.getOnlinePlayers()) {
-			aplayer.showPlayer(plugin, player);
+			if (arena.getPlayersManager().isInArena(aplayer.getName())) {
+				aplayer.showPlayer(plugin, player);
+				player.showPlayer(plugin, aplayer);
+			} else {
+				aplayer.hidePlayer(plugin, player);
+				player.hidePlayer(plugin, aplayer);
+			}
 		}
 		arena.getPlayersManager().add(player);
 		if (Utils.debug()) {
@@ -347,6 +356,8 @@ public class PlayerHandler {
 		if (arena.getPlayersManager().isSpectator(player.getName())) {
 			player.setAllowFlight(true);
 			player.setFlying(true);
+			// Allow player to teleport to arena world
+			spleef.eventhandler.RestrictionHandler.allowWorldTeleport(player.getName());
 			player.teleport(arena.getStructureManager().getSpectatorSpawn());
 			return;
 		}
@@ -358,6 +369,8 @@ public class PlayerHandler {
 			arena.getPlayersManager().addSpectatorOnly(player.getName());
 		}
 
+		// Allow player to teleport to arena world
+		spleef.eventhandler.RestrictionHandler.allowWorldTeleport(player.getName());
 		player.teleport(arena.getStructureManager().getSpectatorSpawn());
 
 		if (!isSpectatorOnly) {
@@ -431,6 +444,8 @@ public class PlayerHandler {
 	public void dispatchPlayer(Player player) {
 		player.closeInventory();
 		if (arena.getPlayersManager().getPlayersCount() == 1) {
+			// Allow player to teleport within arena world
+			spleef.eventhandler.RestrictionHandler.allowWorldTeleport(player.getName());
 			player.teleport(arena.getStructureManager().getSpawnPoint());
 		} else if (arena.getStructureManager().getSpectatorSpawnVector() != null) {
 			spectatePlayer(player, Messages.playerlosttoplayer, Messages.playerlosttoothers);
@@ -569,12 +584,21 @@ public class PlayerHandler {
 		plugin.getPData().restorePlayerFlight(player);
 		removeFriendlyFire(player);
 
+		// Restore visibility: show this player to everyone and show everyone to this player
+		for (Player aplayer : Bukkit.getOnlinePlayers()) {
+			aplayer.showPlayer(plugin, player);
+			player.showPlayer(plugin, aplayer);
+		}
+
 		if (plugin.getConfig().getBoolean("shop.onleave.removepurchase")) {
 			removePurchase(player);
 		}
 
 		if (player.getGameMode() == GameMode.CREATIVE) {
 			player.setAllowFlight(true);
+		} else if (player.getGameMode() == GameMode.SPECTATOR) {
+			// safety net: nobody should leave a spleef session in spectator mode
+			player.setGameMode(GameMode.SURVIVAL);
 		}		
 
 		if (arena.getStatusManager().isArenaRunning() && arena.getPlayersManager().getPlayersCount() == 0) {
@@ -583,6 +607,9 @@ public class PlayerHandler {
 			}
 			arena.getGameHandler().stopArena();
 		}
+
+		// All restore steps completed — safe to delete the crash-recovery snapshot
+		plugin.getPData().clearSnapshot(player);
 	}
 
 	/**
@@ -922,6 +949,7 @@ public class PlayerHandler {
 		plugin.getShop().getPlayersItems().remove(player.getName());
 		plugin.getShop().getBuyers().remove(player.getName());
 		plugin.getShop().getPurchasedCommands().remove(player.getName());
+		plugin.getShop().removeInv(player.getName());
 		if (plugin.getShop().getPotionEffects(player) != null) {
 			plugin.getShop().removePotionEffects(player);
 		}
@@ -948,6 +976,8 @@ public class PlayerHandler {
 		if (plugin.getConfig().getBoolean("special.UseScoreboard")) {
 			plugin.getScoreboardManager().storePrejoinScoreboard(player);
 		}
+		// Persist to SQLite so data survives a hard crash
+		plugin.getPData().persistSnapshot(player);
 	}
 
 	/**
@@ -966,6 +996,8 @@ public class PlayerHandler {
 		if (plugin.getConfig().getBoolean("special.UseScoreboard")) {
 			plugin.getScoreboardManager().restorePrejoinScoreboard(player);
 		}
+		// NOTE: SQLite snapshot is deleted at the END of removePlayerFromArenaAndRestoreState,
+		// after teleport succeeds, to avoid data loss if something fails mid-restore.
 	}
 
 	private String getFormattedMessage(Player player, String message) {

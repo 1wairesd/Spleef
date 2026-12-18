@@ -6,6 +6,7 @@ menufee: '&5Join Fee: &6{FEE}'
 menupvp: '&5PVP: &6Enabled'
 menutracker: '&1Spleef player tracker'
 nopermission: '&c You don''t have permission to do this'
+worldnopermission: '&c You don''t have permission to enter this world!'
 nolobby: '&c Global lobby isn''t set, run &6/spsetup setlobby'
 lobbyunloaded: '&c Lobby world is unloaded or doesn''t exist'
 teleporttolobby: '&7 Teleported to lobby'
@@ -139,6 +140,8 @@ setupclear: Clear selection points
 setupwhitelist: Whitelist a command for use in-game
 setupresetstats: Remove all Spleef stats for the player
 setupresetrank: Remove player's rank from the cache
+setupwaiting: Set a spawn location used prior to joining the arena
+setupdelwaiting: Delete the waiting spawn location
 kitadd: '&7 The kit &6{KIT} &7has been created'
 kitdel: '&7 The kit &6{KIT} &7has been deleted'
 kitexists: '&c The specified kit already exists : &6{KIT}'

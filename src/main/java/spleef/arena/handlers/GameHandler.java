@@ -133,6 +133,8 @@ public class GameHandler {
 					for (Player player : arena.getPlayersManager().getPlayers()) {
 						if (arena.getStructureManager().isWaitingSpawnSet() ||
 								(isAntiCamping() && !arena.getStructureManager().hasAdditionalSpawnPoints())) {
+							// Allow player to teleport within arena world
+							spleef.eventhandler.RestrictionHandler.allowWorldTeleport(player.getName());
 							player.teleport(arena.getStructureManager().getSpawnPoint());
 						}
 						displayCountdown(player, count, message);
@@ -432,6 +434,8 @@ public class GameHandler {
 
 		for(Player p : arena.getPlayersManager().getAllParticipantsCopy()) {
 			plugin.getSound().ARENA_START(p);
+			// Allow player to teleport within arena world
+			spleef.eventhandler.RestrictionHandler.allowWorldTeleport(p.getName());
 			p.teleport(arena.getStructureManager().getSpawnPoint());
 			p.closeInventory();
 			p.getInventory().clear();

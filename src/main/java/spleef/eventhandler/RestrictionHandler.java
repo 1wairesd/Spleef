@@ -37,6 +37,7 @@ import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
@@ -51,9 +52,24 @@ import spleef.utils.Utils;
 public class RestrictionHandler implements Listener {
 
 	private Spleef plugin;
+	private static HashSet<String> allowedWorldTeleports = new HashSet<>();
 
 	public RestrictionHandler(Spleef plugin) {
 		this.plugin = plugin;
+	}
+
+	/**
+	 * Allow a player to teleport to an arena world (called before teleportation)
+	 */
+	public static void allowWorldTeleport(String playerName) {
+		allowedWorldTeleports.add(playerName);
+	}
+
+	/**
+	 * Remove player from allowed teleports list (called after teleportation)
+	 */
+	public static void removeWorldTeleport(String playerName) {
+		allowedWorldTeleports.remove(playerName);
 	}
 
 	private HashSet<String> allowedcommands = new HashSet<>(
@@ -335,7 +351,18 @@ public class RestrictionHandler implements Listener {
 		if (arena == null) {
 			return;
 		}
-		event.setCancelled(true);
+		// DEBUG
+		plugin.getLogger().warning("[Spleef DEBUG] onInventoryClick BLOCKED player=" + player.getName()
+				+ " slot=" + event.getSlot()
+				+ " rawSlot=" + event.getRawSlot()
+				+ " action=" + event.getAction()
+				+ " clickType=" + event.getClick()
+				+ " invType=" + event.getView().getType()
+				+ " cancelled=" + event.isCancelled());
+		// Use DENY instead of setCancelled(true) to block item movement without
+		// cancelling the underlying packet — prevents conflicts with plugins like
+		// AnarchyExploitFixes that intercept packets before Bukkit events fire.
+		event.setResult(org.bukkit.event.Event.Result.DENY);
 	}
 
 	// remove lobby scoreboard if player teleports from lobby
@@ -349,6 +376,83 @@ public class RestrictionHandler implements Listener {
 			player.setScoreboard(Bukkit.getScoreboardManager().getNewScoreboard());
 			plugin.getScoreboardManager().restorePrejoinScoreboard(player);
 			plugin.getScoreboardManager().removeLobbyScoreboard(player.getName());
+		}
+	}
+
+	// prevent unauthorized access to arena worlds
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void onWorldChange(PlayerChangedWorldEvent event) {
+		Player player = event.getPlayer();
+		String playerName = player.getName();
+		String worldName = player.getWorld().getName();
+		
+		// Check if this teleport is allowed (player joining through plugin)
+		if (allowedWorldTeleports.contains(playerName)) {
+			allowedWorldTeleports.remove(playerName);
+			return;
+		}
+		
+		// Check if player is already in an arena (joined through plugin)
+		Arena playerArena = plugin.amanager.getPlayerArena(playerName);
+		if (playerArena != null) {
+			return;
+		}
+		
+		// Check if player has bypass permission
+		if (player.hasPermission("spleef.world.bypass")) {
+			return;
+		}
+		
+		// Check if the world is an arena world
+		for (Arena arena : plugin.amanager.getArenas()) {
+			String arenaWorld = arena.getStructureManager().getWorldName();
+			if (arenaWorld != null && arenaWorld.equals(worldName)) {
+				// Player is trying to enter arena world without permission
+				Messages.sendMessage(player, Messages.worldnopermission);
+				
+				// Teleport player back to previous world spawn or lobby
+				if (plugin.getGlobalLobby() != null && plugin.getGlobalLobby().isLobbyLocationSet()) {
+					player.teleport(plugin.getGlobalLobby().getLobbyLocation());
+				} else {
+					player.teleport(event.getFrom().getSpawnLocation());
+				}
+				return;
+			}
+		}
+	}
+
+	// prevent unauthorized teleportation to arena worlds
+	@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+	public void onPlayerTeleport(PlayerTeleportEvent event) {
+		Player player = event.getPlayer();
+		String playerName = player.getName();
+		String targetWorldName = event.getTo().getWorld().getName();
+		
+		// Check if this teleport is allowed (player joining through plugin)
+		if (allowedWorldTeleports.contains(playerName)) {
+			return;
+		}
+		
+		// Check if player is already in an arena (joined through plugin)
+		Arena playerArena = plugin.amanager.getPlayerArena(playerName);
+		if (playerArena != null) {
+			return;
+		}
+		
+		// Check if player has bypass permission
+		if (player.hasPermission("spleef.world.bypass")) {
+			return;
+		}
+		
+		// Check if the target world is an arena world
+		for (Arena arena : plugin.amanager.getArenas()) {
+			String arenaWorld = arena.getStructureManager().getWorldName();
+			if (arenaWorld != null && arenaWorld.equals(targetWorldName)) {
+				// Player is trying to teleport to arena world without permission
+				Messages.sendMessage(player, Messages.worldnopermission);
+				event.setCancelled(true);
+				return;
+			}
 		}
 	}
 }

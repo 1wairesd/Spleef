@@ -21,7 +21,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 
 import org.bukkit.entity.Player;
@@ -45,8 +44,8 @@ public class PlayersManager {
 		return spectators.size();
 	}
 
-	public HashSet<Player> getAllParticipantsCopy() {
-		HashSet<Player> p = new HashSet<>();
+	public List<Player> getAllParticipantsCopy() {
+		List<Player> p = new ArrayList<>();
 		p.addAll(players.values());
 		p.addAll(spectators.values());
 		return p;
@@ -56,8 +55,8 @@ public class PlayersManager {
 		return Collections.unmodifiableCollection(players.values());
 	}
 
-	public HashSet<Player> getPlayersCopy() {
-		return new HashSet<Player>(players.values());
+	public List<Player> getPlayersCopy() {
+		return new ArrayList<>(players.values());
 	}
 
 	public void add(Player player) {
@@ -84,8 +83,8 @@ public class PlayersManager {
 		return Collections.unmodifiableCollection(spectators.values());
 	}
 
-	public HashSet<Player> getSpectatorsCopy() {
-		return new HashSet<Player>(spectators.values());
+	public List<Player> getSpectatorsCopy() {
+		return new ArrayList<>(spectators.values());
 	}
 
 	public void setWinner(String playername) {

@@ -28,7 +28,7 @@ public class GameZone {
 		Iterator<BlockState> bsi = blocks.iterator();
 		while (bsi.hasNext()) {
 			BlockState bs = bsi.next();
-			bs.update(true);
+			bs.update(true, false); // false = no physics, reduces dirty chunk spam
 			bsi.remove();
 		}
 	}
@@ -53,7 +53,7 @@ public class GameZone {
 					if(bsit.hasNext()){
 						try {
 							BlockState bs = bsit.next();
-							bs.update(true);
+							bs.update(true, false); // false = no physics, reduces dirty chunk spam
 							bsit.remove();
 						} catch(ConcurrentModificationException ex) {
 

@@ -51,9 +51,13 @@ public class StatusManager {
 
 	public void disableArena() {
 		enabled = false;
-		// drop players
+		// drop active players
 		for (Player player : arena.getPlayersManager().getPlayersCopy()) {
 			arena.getPlayerHandler().leavePlayer(player, Messages.arenadisabling, "");
+		}
+		// drop spectators (including spectator-only players who joined just to watch)
+		for (Player spectator : arena.getPlayersManager().getSpectatorsCopy()) {
+			arena.getPlayerHandler().leavePlayer(spectator, Messages.arenadisabling, "");
 		}
 		if (arena.getStatusManager().isArenaRunning()) {
 			arena.getGameHandler().stopArena();

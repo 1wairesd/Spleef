@@ -1,165 +1,173 @@
-spprefix: '&7[&6Spleef_перезагружен&7]'
-menutitle: '&1Spleef_перезагруженные Арены'
-menuarenaname: '&a{ARENA}'
-menutext: '&5Игроков: &6{PS}/{MPS}'
-menufee: '&5Вступление за &6{FEE}'
-menupvp: '&5PVP: &6Включен'
-menutracker: '&1Spleef инструмент отслеживания игроков'
-nopermission: '&c У вас нет разрешения на это'
-nolobby: '&c Глобальное лобби не установлено, запустите &6/spsetup setlobby'
-lobbyunloaded: '&c Лобби мир выгружен или не существует'
-teleporttolobby: '&7 телепортирован в лобби'
-arenanotexist: '&c Арена &6{ARENA}&c не существует'
-noarenas: '&c Нет доступных аренд для входа'
-arenanotdisabled: '&c Пожалуйста, отключите арену: &6/spsetup disable {ARENA}'
-arenanospectatorspawn: '&c Не установлена точка появления для зрителей на арене: &6{ARENA}'
-availablearenas: '&7 Арен доступно: {COUNT}'
-availablekits: '&7 Наборов доступно: {COUNT}'
-arenawolrdna: '&7 Мир для арены не загружен'
-arenanobounds: '&7 Границы арены не установлены'
-arenadisabled: '&7 Арена недоступна'
-arenarunning: '&7 Арена уже запущена'
-arenaregenerating: '&7 Арена восстанавливается'
-arenavehicle: '&c Вы не можете подключиться к игре, пока сидите в транспорте'
-arenajoined: '&c Вы уже подключились к арене'
-arenadisabling: '&6 Арена выключается'
-arenastarting: '&6 Арена уже запускается'
-signcreate: '&7 Табличка успешно создана'
-signremove: '&7 Табличка успешно удалена'
-signfail: '&7 Вы должны смотреть на табличку, чтобы создать табличку для подключения'
-arenafee: '&7 С вас сняли плату&6{FEE} &7за вход на арену'
-arenanofee: '&c Вам потребуется капитал &6{FEE} &cto для входа на арену'
-arenawaiting: '&6 Арена в ожидании'
-playerscountinarena: '&6 Сейчас на арене: {COUNT} игроков'
-limitreached: '&7 Арена заполнена.'
-playerjoinedtoothers: '&c {RANK}&6{COLOR}{PLAYER} &7зашел на арену (&6{PS}&7/&6{MPS}&7)'
-playerjoininvite: '&c{RANK}&6{COLOR}{PLAYER} &7присоединился к арене Spleef &6{ARENA}&7, нажмите для воспроизведения'
-playerborderinvite: '&b---------------------------------------'
-playerclickinvite: Нажмите, чтобы войти на {ARENA}
-playerjoinedasspectator: '&7 Вы присоединились к арене &6{ARENA} &7в роли наблюдателя'
-playerlefttoplayer: 'Вы покинули арену'
-playerlefttoothers: '&c {RANK}&6{COLOR}{PLAYER} &7зашел на арену (&6{PS}&7/&6{MPS}&7)'
-playernotplaying: '&c Выбранный игрок &6{PLAYER} &cбольше не играет'
-playervotedforstart: '&f Вы проголосовали за принудительное создание игры'
+spprefix: '&8[&cСплиф&8]'
+menutitle: '&fАрены Сплиф'
+menuarenaname: '&c{ARENA}'
+menutext: '&fИгроки: &c{PS}/{MPS}'
+menufee: '&fВступительный взнос: &c{FEE}'
+menupvp: '&fPVP: &cВключен'
+menutracker: '&fТрекер игроков Сплиф'
+nopermission: '&c У вас нет прав на это'
+worldnopermission: '&c У вас нет разрешения на вход в этот мир!'
+nolobby: '&f Глобальное лобби не установлено, используйте &c/spsetup setlobby'
+lobbyunloaded: '&c Мир лобби выгружен или не существует'
+teleporttolobby: '&f Телепортация в лобби'
+arenanotexist: '&f Арена &c{ARENA}&f не существует'
+noarenas: '&c Нет доступных арен для входа'
+arenanotdisabled: '&f Пожалуйста, отключите арену: &c/spsetup disable {ARENA}'
+arenanospectatorspawn: '&f Точка спавна зрителей не установлена для арены &c{ARENA}'
+availablearenas: '&f Доступные арены: &c{COUNT}'
+availablekits: '&f Доступные наборы: &c{COUNT}'
+arenawolrdna: '&f Мир арены не загружен'
+arenanobounds: '&f Границы арены не установлены'
+arenadisabled: '&f Арена отключена'
+arenarunning: '&f Арена уже запущена'
+arenaregenerating: '&f Арена восстанавливается'
+arenavehicle: '&c Вы не можете присоединиться к игре, находясь в транспорте'
+arenajoined: '&c Вы уже присоединились к арене'
+arenadisabling: '&c Арена отключается'
+arenastarting: '&c Арена уже запускается'
+signcreate: '&f Табличка успешно создана'
+signremove: '&f Табличка успешно удалена'
+signfail: '&c Вы должны смотреть на табличку, чтобы создать табличку для входа'
+arenafee: '&f С вас снято &c{FEE} &fза вход на арену'
+arenanofee: '&f Вам нужно заплатить &c{FEE} &fза вход на арену'
+arenawaiting: '&f Арена ожидает'
+playerscountinarena: '&f Текущее количество игроков на арене: &c{COUNT}'
+limitreached: '&c Арена заполнена.'
+playerjoinedtoothers: '&c {RANK}&c{COLOR}{PLAYER} &cприсоединился к арене &8(&c{PS}&f/&c{MPS}&8)'
+playerjoininvite: '&c{RANK}{COLOR}{PLAYER} &fприсоединился к арене Сплиф &c{ARENA}&f,
+  нажмите, чтобы играть'
+playerborderinvite: '&с---------------------------------------'
+playerclickinvite: '&fНажмите, чтобы присоединиться к &c{ARENA}'
+playerjoinedasspectator: '&f Вы присоединились к арене &c{ARENA} &fв качестве зрителя'
+playerlefttoplayer: '&c Вы покинули арену'
+playerlefttoothers: '&c {RANK}{COLOR}{PLAYER} &fвышел из игры &8(&c{PS}&f/&c{MPS}&8)'
+playernotplaying: '&f Целевой игрок &c{PLAYER} &fбольше не играет'
+playervotedforstart: '&f Вы проголосовали за принудительный старт игры'
 playeralreadyvotedforstart: '&c Вы уже проголосовали'
-playercannotvote: '&c Вы не можете голосовать за принудительное создание арены'
-arenastarted: '&7 Арена запущена. Лимит времени {TIMELIMIT} секунд'
-arenanolimit: '&7 Арена запущена. Без ограничения по времени'
-arenacountdown: '&7 Арена начнется через {COUNTDOWN} секунд'
-arenatimeout: '&7 Время истекло. Завершение игры'
-playerwontoplayer: '&7 Вы выиграли игру!'
-playerfinishedtestmode: '&7 Тестовая игра завершена!'
-playerlosttoplayer: '&7 Вы проиграли игру'
-playerlosttoothers: '&c {RANK}&6{COLOR}{PLAYER} &7проиграл игру (&6{PS}&7/&6{MPS}&7)'
-playerposition: '&a{POS}: &f{RANK}{COLOR}{PLAYER}'
-rewardlistposition: '&a{POS} : '
-playerrewardmessage: '&7 Вы получили награду: &6{REWARD}'
-playerrewardmaterial: '&6 Материал: &f'
-playerrewardcommand: '&6 Команда: &f'
-playerrewardmoney: '&6 Деньги: &f'
-playerrewardxp: '&6 Опыт:      &l  &f'
-playerboughtitem: '&7 Вы купили предмет &6{ITEM} &7за &6{MONEY}'
-playerboughtwait: '&7 Вы получите предметы после начала игры'
-playerkit: '&7 Вы получили набор &6{KIT}'
-playersrequiredtostart: '&c Для принудительного старта на арене должно быть не менее 2 игроков'
-notenoughmoney: '&c Вам нужно {MONEY} для покупки этого элемента'
-alreadyboughtitem: '&c Вы уже купили предмет магазина'
-shopnostock: '&c В настоящее время этого товара нет'
-maxdoublejumpsexceeded: '&c Вы не можете превышать максимально допустимый двойной прыжок ({MAXJUMPS})'
-playernotinarena: '&c Вы не находитесь на Spleef'
-playernotonline: '&6 {PLAYER} &7сейчас не в сети'
-gamesplayed: '&bИгры сыграно &f: '
-gameswon: '&bВыигрыши &f: '
-gameslost: '&bПроигрыши &f: '
-statshead: '&7=========[&6Spleef Статистика&7]========='
-rewardshead: '&7======[&6Spleef Награды&7 - &a{ARENA}&7]======'
-leaderhead: '&7======[&6Spleef Лидеры&7]========'
-resultshead: '&7============[&6Spleef&7]============'
-leaderboard: '{POSITION} &c{RANK}&b{COLOR}{PLAYER} &f: Победы &3{WINS}'
+playercannotvote: '&c Вы не можете голосовать за принудительный старт арены'
+arenastarted: '&f Арена запущена. Лимит времени: &c{TIMELIMIT} секунд'
+arenanolimit: '&f Арена запущена. Лимита времени нет'
+arenacountdown: '&f Арена начнется через &c{COUNTDOWN} секунд'
+arenatimeout: '&f Время вышло. Завершаем игру'
+playerwontoplayer: '&f Вы выиграли игру!'
+playerfinishedtestmode: '&f Тестовая игра завершена!'
+playerlosttoplayer: '&f Вы проиграли игру'
+playerlosttoothers: '&c {RANK}{COLOR}{PLAYER} &fпроиграл игру &8(&c{PS}&f/&c{MPS}&8)'
+playerposition: '&c{POS}: &c{RANK}{COLOR}{PLAYER}'
+rewardlistposition: '&c{POS} : '
+playerrewardmessage: '&f Вы получили награду: &c{REWARD}'
+playerrewardmaterial: '&f Материал :  &c'
+playerrewardcommand: '&f Команда : &c'
+playerrewardmoney: '&f Деньги :    &c'
+playerrewardxp: '&f Опыт :      &c'
+playerboughtitem: '&f Вы купили предмет &c{ITEM} &fза &c{MONEY}'
+playerboughtwait: '&f Вы получите предметы, когда игра начнется'
+playerkit: '&f Вы получили набор &c{KIT}'
+playersrequiredtostart: '&f Для принудительного запуска арены необходимо минимум &c2
+  игрока'
+notenoughmoney: '&f Вам нужно &c{MONEY}, &fчтобы купить этот предмет'
+alreadyboughtitem: '&c Вы уже купили этот предмет в магазине'
+shopnostock: '&c Этот предмет сейчас отсутствует в продаже'
+maxdoublejumpsexceeded: '&f Вы не можете превысить максимальное количество двойных
+  прыжков &8(&c{MAXJUMPS}&8)'
+playernotinarena: '&c Вы не находитесь в арене Сплиф'
+playernotonline: '&f &c{PLAYER} &fв данный момент не в сети'
+gamesplayed: '&fСыграно игр : '
+gameswon: '&fПобед : '
+gameslost: '&fПоражений : '
+statshead: '&f&m       &8[&cСтатистика Сплиф&8]&f&m       '
+rewardshead: '&f&m       &8[&cНаграды Сплиф &f- &c{ARENA}&8]&f&m       '
+leaderhead: '&f&m       &8[&cТаблица лидеров Сплиф&8]&f&m       '
+resultshead: '&f&m       &8[&cСплиф&8]&f&m       &r&8(&7/spleef autojoin&8)'
+leaderboard: '{POSITION}) &c{RANK}&b{COLOR}{PLAYER} &f: Побед &3{WINS}'
 leadersign: '&1{PLAYER} &4{WINS}'
-shopmoneyheader: '&fSpleef Магазин'
-shopmoneybalance: '&5Ваш баланс: &6{BAL}'
-statsdisabled: '&c Статистика в настоящее время отключена'
-helplobby: Телепортироваться в лобби
-helplist: Список всех атрибутов ИЛИ Список Арен
-helplistkit: Список всех наборов ИЛИ Список подробностей наборов
-helplistrewards: Список наград для арены
-helpclick: Click to select
-helpjoin: Откройте меню входа ИЛИ подключитесь к арене
-helpspectate: Присоединиться к арене как наблюдатель
-helpautojoin: Автоматически присоединяйтесь к первой доступной арене
+shopmoneyheader: '&fАккаунт магазина Сплиф'
+shopmoneybalance: '&5Ваш баланс: &c{BAL}'
+statsdisabled: '&c Статистика в данный момент отключена'
+helplobby: Телепортация в лобби
+helplist: Показать список всех арен ИЛИ детали арены
+helplistkit: Показать список всех наборов ИЛИ детали набора
+helplistrewards: Показать список наград для арены
+helpclick: Нажмите для выбора
+helpjoin: Открыть меню входа ИЛИ присоединиться к арене
+helpspectate: Присоединиться к арене в качестве зрителя
+helpautojoin: Автоматически присоединиться к первой доступной арене
 helpleave: Покинуть текущую арену
-helpvote: Голосование для принудительного запуска текущей арены
-helpcmds: Посмотреть все команды Spleef
-helpinfo: Информация о плагине
+helpvote: Проголосовать за принудительный запуск арены
+helpcmds: Показать все команды Spleef
+helpinfo: Показать информацию о плагине
 helpstats: Показать статистику игрока
-helplb: Отобразить таблицу лидеров Spleef
-helpstart: Принудительный запуск арены
-setuplobby: Установить общее лобби в вашем текущем местоположении
-setupdellobby: Удалить лобби
+helplb: Показать таблицу лидеров Spleef
+helpstart: Принудительно запустить арену
+setuplobby: Установить глобальное лобби в текущем местоположении
+setupdellobby: Удалить глобальное лобби
 setupcreate: Создать новую арену
-setupconfigure: Открыть меню для настройки арены
-setupbounds: Установить границы для арены
-setuploselevel: Установить точку появления для проигравших
-setupspawn: Установить точку появления арены
-setupspectate: Установить точку появления наблюдателя
-setupaddspawn: Установить точку появления арены
-setupdelspawns: Удалить все точки появления, созданные командой /addspawn
-setupfinish: Завершить арену и сохранить
-setupdelspectate: Удалить точку появления наблюдателя для арены
-setupdelay: Задержка удаления блока при шагах игрока
-setupregendelay: 'Задержка перед повторным присоединением игроков к арене (по умолчанию: 60)'
-setupmax: 'Установить максимальное количество игроков для арены (по умолчанию: 15)'
-setupmin: 'Установить максимальное количество игроков для арены (по умолчанию: 2)'
-setupvote: 'Установить процент голосования в режим принудительного старта (По умолчанию: 0.75)'
-setuptimelimit: 'Установите ограничение по времени для арены (По умолчанию: 300 секунд)'
-setupcountdown: 'Установите ограничение по времени до запуска для арены (По умолчанию: 15 секунд)'
-setupmoney: Установить денежную награду победившему игроку
-setupteleport: Установка телепортации при проигрыше или победе на арене
-setupdamage: Включить/выключить PVP для арены
+setupconfigure: Открыть меню настройки арены
+setupbounds: Установить границы арены
+setuploselevel: Установить точку поражения на уровне ваших ног
+setupspawn: Установить точку спавна арены на уровне ваших ног
+setupspectate: Установить точку спавна зрителей
+setupaddspawn: Добавить дополнительную точку спавна
+setupdelspawns: Удалить все точки спавна, созданные командой addspawn
+setupfinish: Завершить настройку арены и сохранить
+setupdelspectate: Удалить точку спавна зрителей для арены
+setupregendelay: 'Установить задержку перед повторным входом на арену (по умолчанию:
+  60)'
+setupmax: 'Установить максимальное количество игроков на арене (по умолчанию: 15)'
+setupmin: 'Установить минимальное количество игроков на арене (по умолчанию: 2)'
+setupvote: 'Установить процент голосов для принудительного запуска арены (по умолчанию:
+  0.75)'
+setuptimelimit: 'Установить лимит времени на арене (по умолчанию: 300 секунд)'
+setupcountdown: 'Установить обратный отсчет перед стартом арены (по умолчанию: 15
+  секунд)'
+setupmoney: Установить денежное вознаграждение для победителя
+setupteleport: Установить телепортацию при поражении или победе на арене
+setupdamage: Включить/выключить PVP на арене
 setupbarcolor: Установить цвет BossBar
-setupreloadbars: Перезагрузить сообщения Bossbar
-setupreloadtitles: Перезагрузить сообщения TitleBar
-setupreloadmsg: Перезагрузить сообщения арен
-setupreloadconfig: Перезагрузка конфигурационного файла
+setupreloadbars: Перезагрузить сообщения в Bar
+setupreloadtitles: Перезагрузить заголовки
+setupreloadmsg: Перезагрузить сообщения арены
+setupreloadconfig: Перезагрузить конфигурационный файл
 setupenable: Включить арену
-setupdisable: Включить арену
+setupdisable: Отключить арену
 setupdelete: Удалить арену
-setupreward: Задать награды для арены
-setupfee: Установить стоимость для участия в арене
-setupcurrency: Установить валюту для участия в арене
-setuphelp: Команды, необходимые для установки новой арены
+setupreward: Установить награды для арены
+setupfee: Установить стоимость входа на арену
+setupcurrency: Установить валюту для входа на арену
+setuphelp: Команды для настройки новой арены
 setupenablekits: Включить наборы для арены
-setupdisablekits: Выключить наборы для арены
+setupdisablekits: Отключить наборы для арены
 setupaddkit: Создать набор Spleef
 setupdelkit: Удалить набор Spleef
-setupp1: Установить целевой блок как первую точку выделения
-setupp2: Установить целевой блок как вторую точку выделения
-setupclear: Очистить выделенные точки
-setupwhitelist: Белый список команд для использования в игре
-setupresetstats: Удалить всю статистику Spleef игрока
-setupresetrank: Удалить ранг игрока из кэша
-kitadd: '&7 Набор &6{KIT} &7был создан'
-kitdel: '&7 Набор &6{KIT} &7был удален'
-kitexists: '&c Указанный набор уже существует: &6{KIT}'
-kitnotexists: '&c Указанного набора не существует: &6{KIT}'
-partycreate: '&7 Создана группа'
-partyjoin: '&6 {PLAYER} &7покинул группу'
-partydecline: '&6 {PLAYER} &7отклонил приглашение в группу'
-partyleave: '&6 {PLAYER} &7покинул группу'
-partyleaderleave: '&7 Лидер группы &6{PLAYER} &7покинул её! Группа удалена'
-partynotmember: '&c Вы не являетесь участником ни одной группы'
-partynotleader: 'Вы не являетесь лидером группы'
-partykick: '&6 {PLAYER} выгнан из группы'
-partyunkick: '&6 {PLAYER} &7разрешено присоединиться к вашей группе'
+setupp1: Установить выбранный блок как первую точку выбора
+setupp2: Установить выбранный блок как вторую точку выбора
+setupclear: Очистить точки выбора
+setupwhitelist: Добавить команду в белый список для использования в игре
+setupresetstats: Удалить всю статистику Spleef для игрока
+setupresetrank: Удалить ранг игрока из кеша
+setupwaiting: Установить точку ожидания перед входом на арену
+setupdelwaiting: Удалить точку ожидания
+kitadd: '&7 Набор &c{KIT} &7создан'
+kitdel: '&7 Набор &c{KIT} &7удален'
+kitexists: '&c Указанный набор уже существует : &c{KIT}'
+kitnotexists: '&c Указанный набор не существует : &c{KIT}'
+partycreate: '&7 Группа создана'
+partyjoin: '&c {PLAYER} &7присоединился к группе'
+partydecline: '&c {PLAYER} &7отклонил приглашение в группу'
+partyleave: '&c {PLAYER} &7вышел из группы'
+partyleaderleave: '&7 Лидер группы &c{PLAYER} &7покинул группу - группа была удалена'
+partynotmember: '&c Вы не являетесь членом какой-либо группы'
+partynotleader: '&c Вы не являетесь лидером группы'
+partykick: '&c {PLAYER} &7был исключен из группы'
+partyunkick: '&c {PLAYER} &7теперь может снова присоединиться к вашей группе'
 partyinviteself: '&c Вы не можете пригласить себя'
-partyinvite: '&6 {PLAYER} &7пригласил вас присоединиться к группе'
-partyban: '&c В данный момент вы выгнаны из этой группы'
-partyinparty: '&c Вы уже находитесь в группы'
-partynotexist: '&c Выбранной группы не существует'
-partynoinvite: '&c У вас нет приглашений в группу'
-partynotenabled: '&c Группы в данный момент не включены'
-partyclickaccept: '&6&lAccept'
-partyclickdecline: '&6&lDecline'
-partyaccepttext: '&7Click to &baccept &7the invitation'
-partydeclinetext: '&7Click to &cdecline &7the invitation'
+partyinvite: '&c {PLAYER} &7пригласил вас в группу'
+partyban: '&c Вы были исключены из этой группы'
+partyinparty: '&c Вы уже состоите в группе'
+partynotexist: '&c Выбранная группа не существует'
+partynoinvite: '&c У вас нет приглашения в эту группу'
+partynotenabled: '&c Группы Сплиф в данный момент отключены'
+partyclickaccept: '&c&lПринять'
+partyclickdecline: '&c&lОтклонить'
+partyaccepttext: '&7Нажмите, чтобы &bпринять &7приглашение'
+partydeclinetext: '&7Нажмите, чтобы &cотклонить &7приглашение'

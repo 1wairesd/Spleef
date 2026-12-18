@@ -124,7 +124,7 @@ public class Spleef extends JavaPlugin {
 		setupScoreboards();
 
 		loadArenas();
-		checkUpdate();
+		// checkUpdate(); // update check disabled
 		sound = new SoundHandler(this);
 
 		if (isBungeecord()) {
@@ -166,6 +166,9 @@ public class Spleef extends JavaPlugin {
 		signEditor = null;
 
 		amanager = null;
+		if (pdata != null) {
+			pdata.close();
+		}
 		pdata = null;
 		stats = null;
 		log = null;

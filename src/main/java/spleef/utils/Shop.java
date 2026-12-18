@@ -471,4 +471,8 @@ public class Shop {
 	public Inventory getInv(String playerName) {
 		return invMap.get(playerName);
 	}
+
+	public void removeInv(String playerName) {
+		invMap.remove(playerName);
+	}
 }

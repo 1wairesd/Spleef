@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -50,6 +51,11 @@ public class PlayerDataStore {
     private Map<String, Boolean> plflight = new HashMap<>();
     private File file;
     private final Spleef plugin;
+    private FileConfiguration cachedConfig;
+    private boolean configDirty = false;
+
+    /** SQLite-backed persistent snapshot store — survives hard crashes. */
+    private final PlayerInventoryStore inventoryStore;
 
     public PlayerDataStore(Spleef plugin) {
         this.plugin = plugin;
@@ -61,6 +67,36 @@ public class PlayerDataStore {
                 e.printStackTrace();
             }
         }
+        cachedConfig = YamlConfiguration.loadConfiguration(file);
+        inventoryStore = new PlayerInventoryStore(plugin);
+    }
+
+    /** Returns the underlying SQLite snapshot store. */
+    public PlayerInventoryStore getInventoryStore() {
+        return inventoryStore;
+    }
+
+    /** Close the SQLite connection — call from onDisable. */
+    public void close() {
+        inventoryStore.close();
+    }
+
+    private FileConfiguration getConfig() {
+        return cachedConfig;
+    }
+
+    private void saveConfigAsync() {
+        if (configDirty) return;
+        configDirty = true;
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            try {
+                cachedConfig.save(file);
+            } catch (IOException e) {
+                e.printStackTrace();
+            } finally {
+                configDirty = false;
+            }
+        });
     }
 
     public void storePlayerInventory(Player player) {
@@ -99,7 +135,10 @@ public class PlayerDataStore {
     }
 
     public void storePlayerGameMode(Player player) {
-        plgamemode.put(player.getName(), player.getGameMode());
+        GameMode gm = player.getGameMode();
+        // Never carry spectator mode out of an arena session: restoring it leaves the
+        // player stuck in gm3 in the minigame lobby. Store survival instead.
+        plgamemode.put(player.getName(), gm == GameMode.SPECTATOR ? GameMode.SURVIVAL : gm);
         player.setGameMode(getGameMode());
     }
 
@@ -119,6 +158,30 @@ public class PlayerDataStore {
         }
     }
 
+    /**
+     * Persist a full snapshot to SQLite after all individual storePlayerXxx() calls
+     * have been made. This ensures crash-safety — if the server dies before restore,
+     * the data can be recovered on the player's next login.
+     *
+     * Must be called AFTER storePlayerInventory, storePlayerArmor, storePlayerPotionEffects,
+     * storePlayerHunger, storePlayerHealth, storePlayerGameMode, storePlayerFlight,
+     * storePlayerLevel, and storePlayerLocation.
+     */
+    public void persistSnapshot(Player player) {
+        inventoryStore.saveSnapshot(
+                player,
+                plinv.get(player.getName()),
+                plarmor.get(player.getName()),
+                pleffects.get(player.getName()),
+                plhunger.getOrDefault(player.getName(), 20),
+                plhealth.getOrDefault(player.getName(), 20.0),
+                plgamemode.getOrDefault(player.getName(), GameMode.SURVIVAL),
+                plflight.getOrDefault(player.getName(), false),
+                pllevel.getOrDefault(player.getName(), 0),
+                plloc.get(player.getName())
+        );
+    }
+
     public void restorePlayerInventory(Player player) {
         player.getInventory().setContents(plinv.remove(player.getName()));
     }
@@ -128,7 +191,10 @@ public class PlayerDataStore {
     }
 
     public void restorePlayerPotionEffects(Player player) {
-        player.addPotionEffects(pleffects.remove(player.getName()));
+        Collection<PotionEffect> effects = pleffects.remove(player.getName());
+        if (effects != null) {
+            player.addPotionEffects(effects);
+        }
     }
 
     public void restorePlayerLocation(Player player) {
@@ -136,7 +202,8 @@ public class PlayerDataStore {
     }
 
     public void restorePlayerFlight(Player player) {
-        player.setAllowFlight(plflight.get(player.getName()));
+        Boolean flight = plflight.remove(player.getName());
+        player.setAllowFlight(flight != null && flight);
     }
 
     public void clearPlayerLocation(Player player) {
@@ -144,23 +211,57 @@ public class PlayerDataStore {
     }
 
     public void restorePlayerHunger(Player player) {
-        player.setFoodLevel(plhunger.remove(player.getName()));
+        Integer hunger = plhunger.remove(player.getName());
+        if (hunger != null) {
+            player.setFoodLevel(hunger);
+        }
     }
 
     public void restorePlayerGameMode(Player player) {
-        player.setGameMode(plgamemode.remove(player.getName()));
+        GameMode gm = plgamemode.remove(player.getName());
+        if (gm != null) {
+            // Spectator is never valid lobby state — fall back to survival.
+            player.setGameMode(gm == GameMode.SPECTATOR ? GameMode.SURVIVAL : gm);
+        }
     }
 
     public void restorePlayerLevel(Player player) {
-        player.setLevel(pllevel.remove(player.getName()));
+        Integer level = pllevel.remove(player.getName());
+        if (level != null) {
+            player.setLevel(level);
+        }
     }
 
     public void restorePlayerHealth(Player player) {
+        Double health = plhealth.remove(player.getName());
+        if (health == null) return;
         LivingEntity le = (LivingEntity) player;
         Attribute maxHealthAttr = Attribute.valueOf("GENERIC_MAX_HEALTH");
         if (le.getAttribute(maxHealthAttr) != null) {
-            le.setHealth(Math.min(le.getAttribute(maxHealthAttr).getValue(), plhealth.remove(player.getName())));
+            le.setHealth(Math.min(le.getAttribute(maxHealthAttr).getValue(), health));
         }
+    }
+
+    /**
+     * Delete the SQLite snapshot once all in-memory data has been successfully restored.
+     * Call this after all restorePlayerXxx() calls complete.
+     */
+    public void clearSnapshot(Player player) {
+        inventoryStore.deleteSnapshot(player.getName());
+    }
+
+    /**
+     * Crash-recovery: if a player logs in and has a SQLite snapshot (meaning the server
+     * crashed while they were in an arena), restore their state immediately.
+     * Returns true if a snapshot was found and applied.
+     */
+    public boolean recoverFromCrash(Player player) {
+        return inventoryStore.restoreFromSnapshot(player);
+    }
+
+    /** Returns true if a crash-recovery snapshot exists for this player. */
+    public boolean hasCrashSnapshot(String playerName) {
+        return inventoryStore.hasSnapshot(playerName);
     }
 
     public void saveDoubleJumpsToFile(OfflinePlayer player, int amount) {
@@ -174,22 +275,16 @@ public class PlayerDataStore {
     }
 
     private void saveConfigFile(String uuid, String path, int amount) {
-        FileConfiguration config = YamlConfiguration.loadConfiguration(file);
         if (amount == 0) {
-            config.set(uuid + path, null);
-            ConfigurationSection section = config.getConfigurationSection(uuid);
+            cachedConfig.set(uuid + path, null);
+            ConfigurationSection section = cachedConfig.getConfigurationSection(uuid);
             if (section != null && section.getKeys(false).isEmpty()) {
-                config.set(uuid, null);
+                cachedConfig.set(uuid, null);
             }
-
         } else {
-            config.set(uuid + path, amount);
+            cachedConfig.set(uuid + path, amount);
         }
-        try {
-            config.save(file);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        saveConfigAsync();
     }
 
     public int getDoubleJumpsFromFile(OfflinePlayer player) {
@@ -198,8 +293,7 @@ public class PlayerDataStore {
     }
 
     public int getDoubleJumpsFromFile(String name) {
-        FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-        return config.getInt(name + ".doublejumps", 0);
+        return cachedConfig.getInt(name + ".doublejumps", 0);
     }
 
     public int getWinStreak(OfflinePlayer player) {
@@ -208,8 +302,7 @@ public class PlayerDataStore {
     }
 
     private int getWinStreakFromFile(String name) {
-        FileConfiguration config = YamlConfiguration.loadConfiguration(file);
-        return config.getInt(name + ".winstreak", 0);
+        return cachedConfig.getInt(name + ".winstreak", 0);
     }
 
     public boolean hasStoredDoubleJumps(Player player) {

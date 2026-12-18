@@ -17,7 +17,7 @@
 
 package spleef;
 
-import java.util.HashSet;
+import java.util.Collection;
 import java.util.StringJoiner;
 import java.util.stream.Stream;
 
@@ -235,7 +235,7 @@ public class SpleefPlaceholders extends PlaceholderExpansion {
 		return Stream.of("wins", "played", "losses").anyMatch(type::equalsIgnoreCase);
 	}
 
-	private String getNames(HashSet<Player> playerSet) {
+	private String getNames(Collection<Player> playerSet) {
 		StringJoiner names = new StringJoiner(", ");
 		playerSet.stream().forEach(player -> {
 			names.add(player.getName());

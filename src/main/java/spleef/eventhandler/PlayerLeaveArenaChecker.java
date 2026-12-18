@@ -22,6 +22,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import spleef.Spleef;
@@ -34,6 +35,18 @@ public class PlayerLeaveArenaChecker implements Listener {
 
 	public PlayerLeaveArenaChecker(Spleef plugin) {
 		this.plugin = plugin;
+	}
+
+	/**
+	 * Crash-recovery: if the server crashed while a player was in an arena,
+	 * their snapshot will still be in SQLite. Restore it on next login.
+	 */
+	@EventHandler(priority = EventPriority.LOWEST)
+	public void onPlayerJoinEvent(PlayerJoinEvent e) {
+		Player player = e.getPlayer();
+		if (plugin.getPData().hasCrashSnapshot(player.getName())) {
+			plugin.getPData().recoverFromCrash(player);
+		}
 	}
 
 	// remove player from arena on quit

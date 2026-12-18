@@ -169,9 +169,9 @@ public class Menus {
 	 * @return ItemStack
 	 */
 	private ItemStack createConfigItem(Material material, int slot, Arena arena, int page) {
-		String done = "Complete";
-		String todo = ChatColor.RED + "Not set";
-		String status = ChatColor.GOLD + "Status: " + ChatColor.GREEN;
+		String done = Messages.configmenucomplete;
+		String todo = ChatColor.RED + Messages.configmenunotset;
+		String status = ChatColor.GOLD + Messages.configmenustatuslabel + ChatColor.GREEN;
 		List<String> lores = new ArrayList<>();
 		boolean showhelp = plugin.getConfig().getBoolean("configmenu.lore", true);
 
@@ -183,24 +183,24 @@ public class Menus {
 				if (arena.getStatusManager().isArenaEnabled()) {
 					is.setType(Material.LIME_WOOL);
 				}
-				im.setDisplayName(ChatColor.GREEN + "Set arena status");
+				im.setDisplayName(ChatColor.GREEN + Messages.configmenustatus);
 				if (showhelp) {
-					lores.add(ChatColor.GRAY + "Click to enable or disable the arena.");
+					lores.add(ChatColor.GRAY + Messages.configmenustatushelp);
 				}
-				lores.add(status + (arena.getStatusManager().isArenaEnabled() ? "Enabled" : "Disabled"));
+				lores.add(status + (arena.getStatusManager().isArenaEnabled() ? Messages.configmenuenabled : Messages.configmenudisabled));
 				break;
 			case 10:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set global lobby");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenulobby);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the Spleef lobby at your current location.");
-						lores.add(ChatColor.GRAY + "This is the lobby players will return to after the game.");
+						lores.add(ChatColor.GRAY + Messages.configmenulobbyhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenulobbyhelp2);
 					}
 					lores.add(status + (plugin.getGlobalLobby().isLobbyLocationSet() ? done : todo));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set arena countdown");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenucountdown);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuclickhelp);
 					}
 					lores.add(status + arena.getStructureManager().getCountdown());
 				}
@@ -208,206 +208,206 @@ public class Menus {
 			case 11:
 				if (page == 1) {
 					im.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-					im.setDisplayName(ChatColor.GREEN + "Set arena bounds");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenubounds);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the corner points of a cuboid which");
-						lores.add(ChatColor.GRAY + "completely encloses the arena.");
+						lores.add(ChatColor.GRAY + Messages.configmenuboundshelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuboundshelp2);
 					}
 					lores.add(status + (arena.getStructureManager().isArenaBoundsSet() ? done : todo));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set arena time limit");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenutimelimit);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuclickhelp);
 					}
 					lores.add(status + arena.getStructureManager().getTimeLimit());
 				}
 				break;
 			case 12:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set lose level");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuloselevel);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the point at which players lose to your");
-						lores.add(ChatColor.GRAY + "current Y location. You must be within");
-						lores.add(ChatColor.GRAY + "the arena bounds to set the lose level.");
+						lores.add(ChatColor.GRAY + Messages.configmenuloselevelhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuloselevelhelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuloselevelhelp3);
 					}
 					lores.add(status + (arena.getStructureManager().getLoseLevel().isConfigured() ? done : todo));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set start time of visible countdown");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuvisiblecountdown);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the time at which the countdown is");
-						lores.add(ChatColor.GRAY + "displayed continuously on the screen.");
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuvisiblecountdownhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuvisiblecountdownhelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuvisiblecountdownhelp3);
 					}
 					lores.add(status + arena.getStructureManager().getStartVisibleCountdown());
 				}
 				break;
 			case 14:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set arena spawn point");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuspawn);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the point that players joining the arena");
-						lores.add(ChatColor.GRAY + "will spawn to your current location.");
+						lores.add(ChatColor.GRAY + Messages.configmenuspawnhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuspawnhelp2);
 					}
 					lores.add(status + (arena.getStructureManager().isSpawnpointSet() ? done : todo));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set test mode status");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenutestmode);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Click to enable or disable test mode.");
+						lores.add(ChatColor.GRAY + Messages.configmenutestmodehelp);
 					}
-					lores.add(status + (arena.getStructureManager().isTestMode() ? "Enabled" : "Disabled"));
+					lores.add(status + (arena.getStructureManager().isTestMode() ? Messages.configmenuenabled : Messages.configmenudisabled));
 				}
 				break;
 			case 15:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set spectator spawn point");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuspectator);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the point that spectators will spawn");
-						lores.add(ChatColor.GRAY + "to your current location.");
+						lores.add(ChatColor.GRAY + Messages.configmenuspectatorhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuspectatorhelp2);
 					}
 					lores.add(status + (arena.getStructureManager().isSpectatorSpawnSet() ? done : todo));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set waiting spawn point (optional)");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuwaiting);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set a point players can spawn to wait for the");
-						lores.add(ChatColor.GRAY + "game to start. It must be within the arena bounds.");
-						lores.add(ChatColor.GRAY + "Players will be teleported from here to the arena.");
+						lores.add(ChatColor.GRAY + Messages.configmenuwaitinghelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuwaitinghelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuwaitinghelp3);
 					}
 					lores.add(status + (arena.getStructureManager().isWaitingSpawnSet() ? done : todo));
 				}
 				break;
 			case 16:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set teleport location");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuteleport);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "When the game ends players will teleport to either");
-						lores.add(ChatColor.GRAY + "their previous location or to the lobby.");
-						lores.add(ChatColor.GRAY + "Click to toggle between LOBBY and PREVIOUS location.");
+						lores.add(ChatColor.GRAY + Messages.configmenuteleporthelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuteleporthelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuteleporthelp3);
 					}
 					lores.add(status + arena.getStructureManager().getTeleportDestination());
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set regeneration delay");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuregendelay);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the time allowed for regeneration before players");
-						lores.add(ChatColor.GRAY + "are allowed to re-join the arena (default 60 ticks).");
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuregindelayhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuregindelayhelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuregindelayhelp3);
 					}
 					lores.add(status + arena.getStructureManager().getRegenerationDelay());
 				}
 				break;
 			case 19:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set the minimum number of players");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuminplayers);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuclickhelp);
 					}
 					lores.add(status + arena.getStructureManager().getMinPlayers());
 					is.setAmount(arena.getStructureManager().getMinPlayers());
 				} else {
 					im.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-					im.setDisplayName(ChatColor.GREEN + "Set damage (PVP)");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenudamage);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Enable or disable PVP in the arena by setting");
-						lores.add(ChatColor.GRAY + "the damage indicator.");
-						lores.add(ChatColor.GRAY + "Click to toggle between YES, NO and ZERO.");
+						lores.add(ChatColor.GRAY + Messages.configmenudamagehelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenudamagehelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenudamagehelp3);
 					}
 					lores.add(status + arena.getStructureManager().getDamageEnabled());
 				}
 				break;
 			case 20:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set the maximum number of players");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenumaxplayers);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuclickhelp);
 					}
 					lores.add(status + arena.getStructureManager().getMaxPlayers());
 					is.setAmount(arena.getStructureManager().getMaxPlayers());
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set punch damage status");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenupunch);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "In a PVP arena, inflicting damage with an");
-						lores.add(ChatColor.GRAY + "empty hand (punch) can be disallowed. ");
-						lores.add(ChatColor.GRAY + "Click to enable or disable punch damage.");
+						lores.add(ChatColor.GRAY + Messages.configmenupunchhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenupunchhelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenupunchhelp3);
 					}
-					lores.add(status + (arena.getStructureManager().isPunchDamage() ? "Enabled" : "Disabled"));
+					lores.add(status + (arena.getStructureManager().isPunchDamage() ? Messages.configmenuenabled : Messages.configmenudisabled));
 				}
 				break;
 			case 21:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set vote percentage");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuvote);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Determine the votes needed to force-start");
-						lores.add(ChatColor.GRAY + "the arena with < the minimum players.");
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuvotehelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuvotehelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuvotehelp3);
 					}
 					lores.add(status + arena.getStructureManager().getVotePercent() + ChatColor.GOLD +
-							"  Votes Required: " + ChatColor.GREEN + arena.getPlayerHandler().getVotesRequired(arena));
+							"  " + Messages.configmenuvotesrequired + ChatColor.GREEN + arena.getPlayerHandler().getVotesRequired(arena));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set kit status");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenukits);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Click to enable or disable kits.");
+						lores.add(ChatColor.GRAY + Messages.configmenukitshelp);
 					}
-					lores.add(status + (arena.getStructureManager().isKitsEnabled() ? "Enabled" : "Disabled"));
+					lores.add(status + (arena.getStructureManager().isKitsEnabled() ? Messages.configmenuenabled : Messages.configmenudisabled));
 				}
 				break;
 			case 23:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Create a join sign");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenusign);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Target a sign and click to create a join sign.");
+						lores.add(ChatColor.GRAY + Messages.configmenusignhelp);
 					}
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set arena stats status");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuarenastats);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Click to enable or disable arena stats.");
+						lores.add(ChatColor.GRAY + Messages.configmenuarenastatshelp);
 					}
-					lores.add(status + (arena.getStructureManager().isArenaStatsEnabled() ? "Enabled" : "Disabled"));
+					lores.add(status + (arena.getStructureManager().isArenaStatsEnabled() ? Messages.configmenuenabled : Messages.configmenudisabled));
 				}
 				break;
 			case 24:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Set max final leaderboard size");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuleaderboard);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the maximum number of player positions");
-						lores.add(ChatColor.GRAY + "to display at the end of a game.");
-						lores.add(ChatColor.GRAY + "The default is 3, displaying 1st, 2nd and 3rd.");
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuleaderboardhelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuleaderboardhelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuleaderboardhelp3);
+						lores.add(ChatColor.GRAY + Messages.configmenuleaderboardhelp4);
 					}
 					lores.add(status + arena.getStructureManager().getMaxFinalPositions());
 					is.setAmount(arena.getStructureManager().getMaxFinalPositions());
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set min players for stats");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenuminstats);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Set the minimum number of players required");
-						lores.add(ChatColor.GRAY + "for stats to be recorded.");
-						lores.add(ChatColor.GRAY + "A value of zero means stats is always active.");
-						lores.add(ChatColor.GRAY + "Left click to increase, right click to decrease.");
+						lores.add(ChatColor.GRAY + Messages.configmenuminstatshelp1);
+						lores.add(ChatColor.GRAY + Messages.configmenuminstatshelp2);
+						lores.add(ChatColor.GRAY + Messages.configmenuminstatshelp3);
+						lores.add(ChatColor.GRAY + Messages.configmenuminstatshelp4);
 					}
 					lores.add(status + arena.getStructureManager().getStatsMinPlayers());
 				}
 				break;
 			case 25:
 				if (page == 1) {
-					im.setDisplayName(ChatColor.GREEN + "Finish configuring the arena");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenufinish);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Save the settings and enable the arena.");
+						lores.add(ChatColor.GRAY + Messages.configmenufinishhelp);
 					}
 					lores.add(status + (arena.getStructureManager().isArenaFinished() ? done : todo));
 				} else {
-					im.setDisplayName(ChatColor.GREEN + "Set shop status");
+					im.setDisplayName(ChatColor.GREEN + Messages.configmenushop);
 					if (showhelp) {
-						lores.add(ChatColor.GRAY + "Click to enable or disable the shop.");
+						lores.add(ChatColor.GRAY + Messages.configmenushophelp);
 					}
-					lores.add(status + (arena.getStructureManager().isShopEnabled() ? "Enabled" : "Disabled"));
+					lores.add(status + (arena.getStructureManager().isShopEnabled() ? Messages.configmenuenabled : Messages.configmenudisabled));
 				}
 				break;
 			case 27:
-				im.setDisplayName(ChatColor.GREEN + "<- Back");
+				im.setDisplayName(ChatColor.GREEN + Messages.configmenuback);
 				break;
 			case 31:
-				im.setDisplayName(ChatColor.GREEN + "Exit");
+				im.setDisplayName(ChatColor.GREEN + Messages.configmenuexit);
 				break;
 			case 35:
-				im.setDisplayName(ChatColor.GREEN + "Next ->");
+				im.setDisplayName(ChatColor.GREEN + Messages.configmenunext);
 		}
 
 		im.setLore(lores);
